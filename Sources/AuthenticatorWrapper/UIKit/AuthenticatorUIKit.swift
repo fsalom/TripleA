@@ -42,6 +42,9 @@ extension AuthenticatorUIKit: AuthenticatorProtocol {
         do {
             return try await authenticator.getCurrentToken()
         } catch {
+            if error.isConnectivityFailure {
+                throw AuthError.noInternet
+            }
             try await logout()
             throw AuthError.refreshFailed
         }

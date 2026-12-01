@@ -24,6 +24,9 @@ public final class AuthenticatorSUI: ObservableObject {
 
     private func handle(_ error: Error) -> Error {
         if let authError = error as? AuthError {
+            if case .noInternet = authError {
+                return authError
+            }
             self.changeScreen(to: .login)
             return authError
         }
