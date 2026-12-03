@@ -27,6 +27,10 @@ public actor AppAuthenticator {
                 self.storage.refreshToken = tokens.refreshToken
                 return tokens.accessToken.value
             } catch {
+                if error.isConnectivityFailure {
+                    // No network is not an invalid session: keep the tokens so it can be retried later.
+                    throw AuthError.noInternet
+                }
                 try await self.logout()
                 throw AuthError.refreshFailed
             }

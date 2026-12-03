@@ -230,6 +230,9 @@ open class Network {
             requestWithHeader.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         } catch {
             Log.thisError(error)
+            if error.isConnectivityFailure {
+                throw AuthError.noInternet
+            }
             try await authenticator.logout()
             throw NetworkError.invalidToken
         }
